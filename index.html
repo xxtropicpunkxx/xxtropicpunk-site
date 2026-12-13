@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>xxtropicpunk</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Banner with Logo -->
+  <header class="banner">
+    <img src="logo.png" alt="xxtropicpunk logo" class="logo" />
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <section class="bio">
+      <h1>xxtropicpunk</h1>
+      <p>
+        Official website of the silly Australian streamer, musician, and content creator known as xxtropicpunk. Check out my latest releases, live streams, and videos below!
+      </p>
+    </section>
+
+    <!-- Looping Album Promo Banner -->
+    <section class="promo-banner">
+      <video autoplay loop muted playsinline>
+        <source src="promo.mp4" type="video/mp4" />
+      </video>
+    </section>
+
+
+    <!-- Custom 3D Beveled Link Buttons -->
+    <nav class="links">
+      <a href="https://youtube.com/@xxtropicpunk" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://twitch.tv/xxtropicpunk" target="_blank" rel="noopener">Twitch</a>
+      <a href="https://open.spotify.com/artist/5a0vHB2wZblVIqpwfmNVgw" target="_blank" rel="noopener">Spotify</a>
+    </nav>
+
+    <!-- Side-by-Side Media Grid (Desktop) / Stacked (Mobile) -->
+    <div class="media-grid">
+      <!-- Left Column: Auto-Updating Spotify Top Tracks -->
+      <section class="media-section">
+        <h2>My Music</h2>
+        <iframe
+          style="border-radius:12px"
+          src="https://open.spotify.com/embed/artist/5a0vHB2wZblVIqpwfmNVgw"
+          width="100%"
+          height="352"
+          frameBorder="0"
+          allowfullscreen=""
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy">
+        </iframe>
+      </section>
+
+      <!-- Right Column: Auto-Updating Latest YouTube Video -->
+      <section class="media-section">
+        <h2>Latest Video</h2>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/videoseries?list=UUozuIfAe0rRkKg8u-37fvnw"
+            title="xxtropicpunk Latest YouTube Video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </section>
+    </div>
+
+    <!-- Clickable Spinning Avatar Easter Egg -->
+    <div class="avatar-wrapper">
+      <img
+        src="avatar.png"
+        alt="xxtropicpunk character avatar"
+        class="spin-avatar"
+        id="spinAvatar"
+        title="Click me!"
+      />
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 xxtropicpunk</p>
+  </footer>
+
+  <script>
+    const avatar = document.getElementById("spinAvatar");
+
+    avatar.addEventListener("click", () => {
+      avatar.classList.remove("is-spinning");
+      void avatar.offsetWidth;
+      avatar.classList.add("is-spinning");
+    });
+
+    // Smart Sticky Header: Hide on scroll down, show on scroll up
+    const banner = document.querySelector(".banner");
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+      const currentScrollY = window.scrollY;
+
+      // Keep header visible near the very top of the page
+      if (currentScrollY <= 60) {
+        banner.classList.remove("header-hidden");
+      } else if (currentScrollY > lastScrollY) {
+        // Scrolling down -> tuck away
+        banner.classList.add("header-hidden");
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling up -> slide back into view
+        banner.classList.remove("header-hidden");
+      }
+
+      lastScrollY = currentScrollY;
+    }, { passive: true });
+  </script>
+</body>
+</html>

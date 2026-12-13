@@ -72,6 +72,25 @@
       </section>
     </div>
 
+    <!-- Secret Command Console -->
+    <section class="console-box">
+      <div class="console-header">
+        <span class="console-dot"></span>
+        <span>COMMAND CONSOLE</span>
+      </div>
+      <form id="consoleForm" class="console-form" autocomplete="off">
+        <input
+          type="text"
+          id="consoleInput"
+          placeholder="ENTER PASSCODE..."
+          aria-label="Command Console Passcode"
+          spellcheck="false"
+        />
+        <button type="submit">EXECUTE</button>
+      </form>
+      <p id="consoleStatus" class="console-status" aria-live="polite"></p>
+    </section>
+
     <!-- Clickable Spinning Avatar Easter Egg -->
     <div class="avatar-wrapper">
       <img
@@ -117,6 +136,33 @@
 
       lastScrollY = currentScrollY;
     }, { passive: true });
+
+    // Expandable Command Console Router
+    const consoleForm = document.getElementById("consoleForm");
+    const consoleInput = document.getElementById("consoleInput");
+    const consoleStatus = document.getElementById("consoleStatus");
+
+    // Add future album rollout passwords here as "CODE": "secret-page.html"
+    const SECRET_ROUTES = {
+      "INVADERS": "universe-invaders.html"
+    };
+
+    consoleForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = consoleInput.value.trim().toUpperCase();
+
+      if (SECRET_ROUTES[code]) {
+        consoleStatus.style.color = "#00f5d4";
+        consoleStatus.textContent = "ACCESS GRANTED // LOADING TRANSMISSION...";
+        setTimeout(() => {
+          window.location.href = SECRET_ROUTES[code];
+        }, 550);
+      } else {
+        consoleStatus.style.color = "#ff2a85";
+        consoleStatus.textContent = "ACCESS DENIED // INVALID PASSCODE";
+        consoleInput.value = "";
+      }
+    });
   </script>
 </body>
 </html>
